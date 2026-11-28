@@ -1,0 +1,55 @@
+/* PyCarinthia — generated from tokens.json. Do not edit by hand; change tokens.json and regenerate. */
+:root { color-scheme: light dark; }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+:root {
+  --paper: light-dark(#FAFCFD, #1B1E20);
+  --surface: light-dark(#FFFFFF, #24282A);
+  --mist: light-dark(#EEF4F9, #2D3134);
+  --line: light-dark(#D5E2EC, #3B4043);
+  --line-strong: light-dark(#8A9FAE, #6E777C);
+  --ink: light-dark(#122527, #EEF1F2);
+  --ink-muted: light-dark(#5F7173, #A8AEB0);
+  --lake: light-dark(#2F6B9B, #6FB7DD);
+  --accent-text: light-dark(#1D4D80, #8CC6E8);
+  --lake-fill: light-dark(#2F6B9B, #4A94C4);
+  --on-lake-fill: light-dark(#FFFFFF, #0E1A26);
+  --lake-deep: light-dark(#16395F, #122C47);
+  --ice: #C9E4F4;
+  --glow: light-dark(#F08A4B, #F29A5E);
+  --on-glow: #122527;
+  --glow-text: light-dark(#A84A16, #F5A673);
+  --scrim: light-dark(rgba(10, 20, 30, 0.55), rgba(10, 20, 30, 0.6));
+  --sky-start: #156DB6;
+  --sky-end: #5AC0F0;
+  --ridge: #0D4A85;
+  --peak: #2389D7;
+  --snow: #F8FCFF;
+  --code-bg: #0F1A24;
+  --code-ink: #E3EEF5;
+  --code-muted: #8BA3B5;
+  --code-key: #6FB7DD;
+  --success: light-dark(#2E7D5B, #5CC896);
+  --danger: light-dark(#B3402F, #F08A78);
+  --focus: light-dark(#1D4D80, #8CC6E8);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-10: 40px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 24px 60px rgba(22, 57, 95, 0.14);
+  --shadow-hover: 0 14px 34px rgba(22, 57, 95, 0.10);
+}
+html[data-theme="dark"] { --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.34); --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.26); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.34); --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.26); } }

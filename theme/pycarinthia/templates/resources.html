@@ -8,7 +8,7 @@
   <header class="page-hero">
     <div class="shell">
       <p class="section-kicker">Resources</p>
-      <h1>Useful links for the community.</h1>
+      <h1>Start somewhere, then come share.</h1>
       <p>
         Learning resources, AI tools, regional Python communities, and ways to
         support or get involved with PyCarinthia.
@@ -21,15 +21,17 @@
       {% for group in resources|group_resources %}
         <section class="category-group" aria-labelledby="category-{{ group.key }}">
           <h2 class="category-title" id="category-{{ group.key }}">{{ group.label }}</h2>
-          <div class="resource-grid">
+          <ul class="link-rows">
             {% for resource in group["items"] %}
-              <a class="resource-card" href="{{ resource.external_url }}">
-                <p class="card-kicker">{{ resource.resource_category }}</p>
-                <h3>{{ resource.title }}</h3>
-                <p>{{ resource.description }}</p>
-              </a>
+              <li>
+                <a href="{{ resource.external_url }}"{% if resource.external_url.startswith('http') %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                  <span class="link-row-title">{{ resource.title }}</span>
+                  <span class="link-row-text">{{ resource.description }}</span>
+                  <span class="link-row-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
             {% endfor %}
-          </div>
+          </ul>
         </section>
       {% endfor %}
     </div>
