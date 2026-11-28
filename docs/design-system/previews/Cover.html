@@ -1,0 +1,52 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head><link rel="stylesheet" href="../tokens.css">
+<meta charset="utf-8">
+<title>PyCarinthia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;800&display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--paper); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .deep { fill:var(--lake-deep); }
+  .peak { fill:var(--peak); }
+  .ice { fill:var(--ice); }
+  .ridge { fill:var(--ridge); }
+  .snow { fill:var(--snow); }
+  .glow { fill:var(--glow); }
+  .blk { rx:var(--radius-md); }
+  .words { position:absolute; left:var(--space-12); bottom:var(--space-12); max-width:440px; }
+  .name { margin:0; font-size:64px; line-height:.95; font-weight:800; letter-spacing:-0.04em; color:var(--ink); }
+  .tag { margin:var(--space-2) 0 0 2px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      lake-deep 200×252 bled off the top (the brand's dark band, largest) · peak 136×168 (the logo's mid-blue) · ice 128×120 bleeding off the right edge (relief tint) · glow disc r=20 as the evening sun (the one warm accent) — ≈36% of 960×288
+  arrangement one tall slab with two descending satellites, like peaks falling toward the lake; gutters space-4
+  pattern     literal motif: the ridgeline from the logo (README §6 "the only motif ... always touching an edge") — ridge silhouette across the bottom edge with three snow caps
+  scales      gutters space-4 (16); corners radius-md (12); ridge baseline on the bottom edge
+-->
+<rect class="deep blk" x="0" y="-12" width="200" height="252" rx="12"/>
+<rect class="peak blk" x="216" y="72" width="136" height="168" rx="12"/>
+<rect class="ice blk" x="368" y="120" width="128" height="120" rx="12"/>
+<circle class="glow" cx="420" cy="64" r="20"/>
+<path class="ridge" d="M0 288V236L72 200L104 222L196 176L228 204L320 184L368 216L424 192L480 214V288Z"/>
+<path class="snow" d="M196 176L178 192L190 189L194 198L205 187L214 190Z"/>
+<path class="snow" d="M72 200L58 212L68 210L74 216L82 209Z"/>
+<path class="snow" d="M424 192L410 204L420 202L426 208L434 201Z"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">PyCarinthia</h1>
+<p class="tag">The Python and AI community by the lake.</p>
+</div>
+</div>
+</body>
+</html>

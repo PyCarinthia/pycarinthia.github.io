@@ -18,6 +18,8 @@ Image: assets/events/kickoff/social.jpg
 Poster: assets/events/kickoff/poster.jpg
 Recap: events/kickoff-python-ai-carinthia/recap/
 Recap_image: assets/events/kickoff/photos/title-thumb.jpg
+Slides: slides/1/
+Speakers: Benjamin Hackl | assets/speakers/benjamin-hackl.jpg; Alina Nessel | assets/speakers/alina-nessel.jpg; Christian Klimbacher | assets/speakers/christian-klimbacher.jpg
 
 The first PyCarinthia meetup. The goal is simple: meet the people in Carinthia who build with Python and AI, and shape the community together.
 

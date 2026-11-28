@@ -10,15 +10,19 @@ sys.path.insert(0, str(ROOT / "tools"))
 from jinja_filters import (  # noqa: E402
     category_articles,
     event_day,
+    event_end_time,
     event_month,
     event_time,
     event_date_long,
     event_date_short,
+    event_date_ui,
     gcal_url,
+    outlook_url,
     group_resources,
     past_events,
     resource_articles,
     rsvp_links,
+    speakers,
     upcoming_events,
 )
 
@@ -87,15 +91,19 @@ MARKDOWN = {
 JINJA_FILTERS = {
     "category_articles": category_articles,
     "event_day": event_day,
+    "event_end_time": event_end_time,
     "event_month": event_month,
     "event_time": event_time,
     "event_date_long": event_date_long,
     "event_date_short": event_date_short,
+    "event_date_ui": event_date_ui,
     "gcal_url": gcal_url,
+    "outlook_url": outlook_url,
     "group_resources": group_resources,
     "past_events": past_events,
     "resource_articles": resource_articles,
     "rsvp_links": rsvp_links,
+    "speakers": speakers,
     "upcoming_events": upcoming_events,
 }
 
@@ -121,6 +129,16 @@ PROPOSAL_URL = "/propose/"
 MEETUP_GROUP_URL = "https://www.meetup.com/pycarinthia/"
 DEFAULT_CITY = "Klagenfurt"
 
+# Homepage hero photo: a real photo from a past meetup (path under content/).
+HERO_PHOTO = {
+    "src": "assets/events/kickoff/photos/11.jpg",
+    "alt": "Organizer Harald Nezbeda, speakers Benjamin Hackl, Alina Nessel and Christian Klimbacher, and organizer Gabriel Lipnik in front of the PyCarinthia #1 title slide",
+    # CSS aspect ratio of the photo frame; 3 / 2 keeps everyone in this group shot.
+    "ratio": "3 / 2",
+    "caption": "PyCarinthia #1 – hello_world",
+    "href": "events/kickoff-python-ai-carinthia/recap/",
+}
+
 FORMATS = [
     {
         "label": "Talks",
@@ -140,12 +158,15 @@ FORMATS = [
     },
 ]
 
-# Shown on /organizers/ in random order. Add new organizers here; `photo` is
-# optional (path under content/assets/), initials are shown without it.
+# Shown on the homepage, /about/ and /organizers/ in random order. `photo` is
+# optional (path under content/), initials are shown without it; `line` is the
+# one friendly sentence on the homepage card.
 ORGANIZERS = [
     {
         "name": "Harald Nezbeda",
-        "role": "Python Technical Leader at Anexia",
+        "role": "Python Technical Lead at Anexia",
+        "photo": "assets/organizers/harald-nezbeda.jpg",
+        "line": "I build open-source Python and AI tools – tell me about the most exciting thing you're working on.",
         "bio": "Builds Python and AI tooling, maintains open-source projects such as VibePod, and speaks at conferences like PyCon DE & PyData and Grazer Linuxtage.",
         "links": [
             {"label": "LinkedIn", "href": "https://www.linkedin.com/in/nezhar/"},
@@ -156,7 +177,9 @@ ORGANIZERS = [
     {
         "name": "Gabriel Lipnik",
         "role": "AI & Optimisation Engineer at Anexia",
-        "bio": "Mathematician with a PhD in discrete mathematics from TU Graz. Uses Python, Julia, and SageMath to optimize real-world processes, and lectures at the University of Klagenfurt.",
+        "photo": "assets/organizers/gabriel-lipnik.jpg",
+        "line": "I use maths, Python and AI to optimise real-world processes – bring me a tricky problem, or just say hi.",
+        "bio": "Mathematician with a PhD from TU Graz. Uses Python and AI to optimize real-world processes, and lectures at the University of Klagenfurt.",
         "links": [
             {"label": "LinkedIn", "href": "https://www.linkedin.com/in/galipnik/"},
             {"label": "GitHub", "href": "https://github.com/galipnik"},
@@ -175,6 +198,11 @@ SPONSORS = [
         "name": "Anexia Digital",
         "href": "https://anexia.com/de/digital-engineering",
         "logo": "assets/sponsors/anexia-digital.svg",
+    },
+    {
+        "name": "NEXUS Hub powered by Kärntner Sparkasse",
+        "href": "https://www.sparkasse.at/kaernten/nexus",
+        "logo": "assets/sponsors/nexus-hub.svg",
     },
 ]
 
@@ -203,5 +231,97 @@ CONNECT_LINKS = [
         "title": "Regional communities",
         "href": "/resources/#category-community",
         "text": "Python, PyData, AI, and ML groups across Austria, Slovenia, and Italy.",
+    },
+]
+
+# Homepage "Your first meetup" accordion. Answers are plain text; an optional
+# `placeholder` marks a fact still to be confirmed, `link` adds a text link.
+FIRST_MEETUP = [
+    {
+        "q": "Do I need to know Python?",
+        "a": "No. Some people write Python every day, some just started, some are curious about AI.",
+    },
+    {
+        "q": "What language are the talks in?",
+        "a": "English by default, so everyone can follow. German is welcome in the conversations afterwards.",
+    },
+    {
+        "q": "How long does it take?",
+        "a": "Doors open at 17:30, the talks usually wrap up around 19:30 – then drinks and conversation.",
+    },
+    {
+        "q": "Does it cost anything?",
+        "a": "No. No membership, no fee.",
+    },
+    {
+        "q": "Can I come alone?",
+        "a": "Yes – most people do. Look for the organizers at the door, we'll introduce you.",
+    },
+    {
+        "q": "Is there food?",
+        "a": "Yes – snacks and drinks.",
+    },
+    {
+        "q": "Is the venue accessible?",
+        "a": "There should be step-free access. To be sure, get in touch with us before the meetup.",
+        "link": {"label": "Contact the organizers", "href": CONTACT_URL},
+    },
+    {
+        "q": "Can I give a talk?",
+        "a": "Yes – lightning talks (5 min) are a great start.",
+        "link": {"label": "Propose a talk", "href": PROPOSAL_URL},
+    },
+]
+
+# Homepage photo strip of the last meetup: 4–6 real photos, the first one large.
+# Paths under content/; `thumb` is shown, `src` opens in the lightbox.
+PHOTO_STRIP = [
+    {
+        "src": "assets/events/kickoff/photos/13.jpg",
+        "thumb": "assets/events/kickoff/photos/13-thumb.jpg",
+        "alt": "Alina Nessel explaining how LiveSaferOverview supports rescue teams",
+    },
+    {
+        "src": "assets/events/kickoff/photos/03.jpg",
+        "thumb": "assets/events/kickoff/photos/03-thumb.jpg",
+        "alt": "Benjamin Hackl live-demoing Manim shapes in a Jupyter notebook",
+    },
+    {
+        "src": "assets/events/kickoff/photos/00.jpg",
+        "thumb": "assets/events/kickoff/photos/00-thumb.jpg",
+        "alt": "A full Omansaal seen from the back row during the first talk of PyCarinthia #1",
+    },
+    {
+        "src": "assets/events/kickoff/photos/09.jpg",
+        "thumb": "assets/events/kickoff/photos/09-thumb.jpg",
+        "alt": "Christian Klimbacher taking a live measurement with multimeter probes on stage",
+    },
+    {
+        "src": "assets/events/kickoff/photos/14.jpg",
+        "thumb": "assets/events/kickoff/photos/14-thumb.jpg",
+        "alt": "The audience in the Omansaal ready for the first talk",
+    },
+]
+
+# Homepage "Get involved" action cards.
+GET_INVOLVED = [
+    {
+        "title": "Give a talk",
+        "text": "A lightning talk, a demo, a workshop or a full talk. You don't need a finished project.",
+        "cta": "Propose a talk",
+        "href": PROPOSAL_URL,
+    },
+    {
+        "title": "Host or sponsor",
+        "text": "A room, food and drinks, or a contribution keeps PyCarinthia free for everyone.",
+        "cta": "Get in touch",
+        "href": CONTACT_URL,
+    },
+    {
+        "title": "Join the mailing list",
+        "text": "One email when the next meetup is announced. That's it.",
+        "cta": "Sign up",
+        "href": NEWSLETTER_URL,
+        "external": True,
     },
 ]

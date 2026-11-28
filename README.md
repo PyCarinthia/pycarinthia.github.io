@@ -59,6 +59,13 @@ Longer event details go here.
 `External_label` is optional and sets the text on the RSVP button; it defaults
 to `RSVP` when omitted.
 
+Per-platform RSVP links (`Rsvp_meetup`, `Rsvp_luma`, `Rsvp_kommunity`) take
+precedence over `External_url`; with more than one, the RSVP button opens a menu
+of platforms. `Venue_short` (optional) is the venue name used in the compact
+next-meetup strip in the homepage hero, e.g. `NEXUS Hub`. `Speakers` (optional)
+lists confirmed speakers for the event card's avatar stack:
+`Speakers: Linda Kolb | assets/events/x/speaker-linda.jpg; Other Name` (photo optional).
+
 ## Add resources with Markdown
 
 Create a file in `content/resources/`:

@@ -10,25 +10,22 @@
       <article class="recap-page">
         <p class="section-kicker">Recap</p>
         <h1 class="event-title">{{ page.title }}</h1>
-        <div class="event-meta">
-          {% if page.event_date_label %}
-            <span class="pill">{{ page.event_date_label }}</span>
-          {% endif %}
-          {% if page.venue %}
-            <span class="pill">{{ page.venue }}</span>
-          {% endif %}
-        </div>
+        {% if page.event_date_label or page.venue %}
+          <p class="date-strip">
+            <span>{{ page.event_date_label }}{% if page.event_date_label and page.venue %} · {% endif %}{{ page.venue }}</span>
+          </p>
+        {% endif %}
         <div class="prose">
           {{ page.content }}
         </div>
         <div class="event-actions">
           {% if page.slides %}
-            <a class="button dark" href="{{ SITEURL }}/{{ page.slides }}" target="_blank" rel="noopener">View the slides</a>
+            <a class="button outline" href="{{ SITEURL }}/{{ page.slides }}" target="_blank" rel="noopener">View the slides</a>
           {% endif %}
           {% if page.event %}
-            <a class="button light" href="{{ SITEURL }}/{{ page.event }}">Event details</a>
+            <a class="text-link" href="{{ SITEURL }}/{{ page.event }}">Event details</a>
           {% endif %}
-          <a class="button light" href="{{ SITEURL }}/events/">All events</a>
+          <a class="text-link" href="{{ SITEURL }}/events/">All events</a>
         </div>
       </article>
     </div>

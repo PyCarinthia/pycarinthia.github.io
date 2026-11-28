@@ -1,4 +1,5 @@
 {% set THEME_STORAGE_KEY = "pycarinthia-theme" %}
+{% import "includes/macros.html" as ui with context %}
 <!doctype html>
 <html lang="{{ DEFAULT_LANG }}">
   <head>
@@ -27,6 +28,9 @@
     <link rel="icon" type="image/png" sizes="192x192" href="{{ SITEURL }}/assets/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="{{ SITEURL }}/assets/icon-512.png">
     <link rel="apple-touch-icon" href="{{ SITEURL }}/assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="{{ SITEURL }}/theme/css/main.css?v={{ CSS_VERSION }}">
     <link rel="alternate" type="application/json" href="{{ SITEURL }}/api/events.json" title="PyCarinthia events">
     <link rel="alternate" type="text/calendar" href="{{ SITEURL }}/calendar.ics" title="PyCarinthia calendar">
@@ -91,6 +95,7 @@
       {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
+      {{ ui.ridgeline("footer-ridge") }}
       <div class="shell">
         <img class="footer-logo" src="{{ SITEURL }}/assets/logo.svg" alt="" width="905" height="861" loading="lazy" decoding="async">
       </div>
@@ -251,6 +256,46 @@
           }
           items.forEach(function (item) {
             list.appendChild(item);
+          });
+        });
+      })();
+    </script>
+    <script>
+      // Disclosure menus (RSVP, Add to calendar): one open at a time, close on
+      // Escape (focus returns to the trigger) and on clicks outside.
+      (function () {
+        var menus = Array.prototype.slice.call(document.querySelectorAll("details[data-menu]"));
+        if (!menus.length) {
+          return;
+        }
+        menus.forEach(function (menu) {
+          menu.addEventListener("toggle", function () {
+            if (!menu.open) {
+              return;
+            }
+            menus.forEach(function (other) {
+              if (other !== menu) {
+                other.open = false;
+              }
+            });
+          });
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key !== "Escape") {
+            return;
+          }
+          menus.forEach(function (menu) {
+            if (menu.open) {
+              menu.open = false;
+              menu.querySelector("summary").focus();
+            }
+          });
+        });
+        document.addEventListener("click", function (event) {
+          menus.forEach(function (menu) {
+            if (menu.open && !menu.contains(event.target)) {
+              menu.open = false;
+            }
           });
         });
       })();

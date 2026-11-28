@@ -1,0 +1,30 @@
+<!-- @dsCard group="Website" height=560 subtitle="People first, next meetup above the fold" -->
+<!doctype html><html><head><link rel="stylesheet" href="../tokens.css"><meta charset="utf-8"><title>Hero</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans)}
+.hero{position:relative;padding:48px 48px 120px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--space-10);align-items:center;overflow:hidden}
+.eyebrow{font:500 12px/16px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 16px}
+h1{margin:0;font-size:56px;line-height:1.03;font-weight:800;letter-spacing:-0.035em}
+.sky{background:linear-gradient(90deg,var(--sky-start),var(--sky-end));-webkit-background-clip:text;background-clip:text;color:var(--lake);-webkit-text-fill-color:transparent}
+.lead{font-size:18px;line-height:28px;color:var(--ink-muted);margin:18px 0 0;max-width:460px}
+.next{margin-top:28px;display:flex;flex-direction:column;gap:14px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);max-width:480px}
+.when{font:500 14px/20px var(--font-mono);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.link{color:var(--lake);font-weight:600;font-size:15px;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--radius-sm);font:600 15px/1 var(--font-sans);text-decoration:none;border:1px solid transparent;cursor:pointer;background:none;color:var(--ink)}.btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.primary{background:var(--lake-fill);color:var(--on-lake-fill)}.secondary{border-color:var(--line-strong)} .badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--radius-pill);background:var(--glow);color:var(--on-glow);font:500 11px/1 var(--font-mono);letter-spacing:.1em}
+.photo{position:relative;aspect-ratio:4/5;max-height:380px;border-radius:var(--radius-lg);background:var(--ice);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph{font:500 12px/18px var(--font-mono);color:#16395F;text-align:center;padding:24px}
+.cap{position:absolute;left:14px;bottom:14px;background:var(--scrim);color:var(--snow);border-radius:var(--radius-pill);padding:6px 12px;font:500 11px/1 var(--font-mono)}
+.ridge{position:absolute;left:0;right:0;bottom:0;height:80px}
+.ridge-svg{display:block;width:100%;height:100%}.r-back{fill:var(--ridge)}.r-front{fill:var(--peak)}.r-snow{fill:var(--snow)}
+</style></head><body><section class="hero">
+<div>
+<p class="eyebrow">Python &amp; AI · Klagenfurt</p>
+<h1>The Python and AI community <span class="sky">by the lake.</span></h1>
+<p class="lead">Where Python and AI people in Carinthia meet, talk and learn from each other. Show up as you are.</p>
+<div class="next"><div class="row"><span class="badge">NEXT MEETUP</span><span class="when">Wed 13 Jan · 17:30 · NEXUS Hub</span></div>
+<div class="row"><a class="btn primary" href="#">RSVP ▾</a><a class="link" href="#">Add to calendar</a></div></div>
+</div>
+<div class="photo"><span class="ph">[Real photo from PyCarinthia #1:<br>people listening to a talk]</span><span class="cap">PyCarinthia #1 – hello_world</span></div>
+<div class="ridge"><svg class="ridge-svg" viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path class="r-back" d="M0 120V80L120 30L170 62L320 6L370 48L520 20L600 70L700 34L790 66L880 28L960 60V120Z"/><path class="r-snow" d="M320 6L290 34L305 30L310 42L326 28L340 32Z"/><path class="r-snow" d="M120 30L100 48L114 44L124 52L132 42Z"/><path class="r-snow" d="M880 28L860 46L874 42L884 50L896 40Z"/><path class="r-snow" d="M520 20L502 36L514 33L522 42L532 31Z"/><path class="r-front" d="M0 120V100L160 76L260 96L420 70L560 98L720 74L860 96L960 82V120Z"/></svg></div>
+</section></body></html>

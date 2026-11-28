@@ -1,0 +1,17 @@
+<!-- @dsCard group="Actions" height=150 subtitle="Primary once per view · glow badge once per screen" -->
+<!doctype html><html><head><link rel="stylesheet" href="../tokens.css"><meta charset="utf-8"><title>Button</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--radius-sm);font:600 15px/1 var(--font-sans);text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.primary{background:var(--lake-fill);color:var(--on-lake-fill)}
+.secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.deep{background:var(--lake-deep);color:var(--snow)}
+.glow{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--radius-pill);background:var(--glow);color:var(--on-glow);font:500 11px/1 var(--font-mono);letter-spacing:.1em}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--radius-pill);background:var(--mist);font:500 12px/1 var(--font-mono);letter-spacing:.06em;color:var(--accent-text)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lake)}
+.band{background:var(--lake-deep);padding:0 24px 0}
+</style></head><body>
+<div class="row"><a class="btn primary" href="#">See the next meetup</a><a class="btn secondary" href="#">Join the mailing list</a><a class="btn deep" href="#">Submit a talk</a><span class="glow">NEXT MEETUP</span><span class="tag"><span class="dot"></span>HANDS-ON</span></div>
+</body></html>
