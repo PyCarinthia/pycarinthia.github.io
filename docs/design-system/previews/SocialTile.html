@@ -1,0 +1,20 @@
+<!-- @dsCard group="Events" height=340 subtitle="1:1 tiles, one message each" -->
+<!doctype html><html><head><link rel="stylesheet" href="../tokens.css"><meta charset="utf-8"><title>Social tiles</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:var(--paper);font-family:var(--font-sans)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px}
+.tile{position:relative;aspect-ratio:1;border-radius:var(--radius-lg);overflow:hidden;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+.deep{background:var(--lake-deep);color:var(--snow)}
+.light{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.ice{background:var(--ice);color:#122527}
+.eyebrow{font:500 11px/14px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;position:relative}
+.big{font-weight:800;letter-spacing:-0.04em;line-height:.95;position:relative}
+.sky{background:linear-gradient(90deg,var(--sky-start),var(--sky-end));-webkit-background-clip:text;background-clip:text;color:var(--lake);-webkit-text-fill-color:transparent}
+.foot{font:500 11px/14px var(--font-mono);position:relative}
+.ridge{position:absolute;left:0;right:0;bottom:0;height:56px}
+.ridge-svg{display:block;width:100%;height:100%}.r-back{fill:var(--ridge)}.r-front{fill:var(--peak)}.r-snow{fill:var(--snow)}
+</style></head><body><div class="row">
+<div class="tile deep"><span class="eyebrow" style="color:var(--ice)">Save the date</span><span class="big" style="font-size:44px">PyCarinthia <span class="sky">#2</span></span><span class="foot" style="color:var(--ice);margin-bottom:44px">13.01.2027 · 17:30</span><div class="ridge"><svg class="ridge-svg" viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path class="r-back" d="M0 120V80L120 30L170 62L320 6L370 48L520 20L600 70L700 34L790 66L880 28L960 60V120Z"/><path class="r-snow" d="M320 6L290 34L305 30L310 42L326 28L340 32Z"/><path class="r-snow" d="M120 30L100 48L114 44L124 52L132 42Z"/><path class="r-snow" d="M880 28L860 46L874 42L884 50L896 40Z"/><path class="r-snow" d="M520 20L502 36L514 33L522 42L532 31Z"/><path class="r-front" d="M0 120V100L160 76L260 96L420 70L560 98L720 74L860 96L960 82V120Z"/></svg></div></div>
+<div class="tile light"><span class="eyebrow" style="color:var(--ink-muted)">Speaker</span><span class="big" style="font-size:30px">[Speaker name]<br><span style="font:500 15px/1.4 var(--font-mono);letter-spacing:0;color:var(--lake)">[talk_title]</span></span><span class="foot" style="color:var(--ink-muted)">py_carinthia_</span></div>
+<div class="tile ice"><span class="eyebrow">Call for talks</span><span class="big" style="font-size:32px">Five minutes. <span style="color:#1D4D80">Your idea.</span></span><span class="foot">pycarinthia.com</span></div>
+</div></body></html>

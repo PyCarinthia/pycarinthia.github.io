@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "includes/macros.html" as ui with context %}
 
 {% block title %}{{ article.title }} | {{ SITENAME }}{% endblock %}
 {% block description %}{{ article.description|default(SITEDESCRIPTION) }}{% endblock %}
@@ -6,44 +7,35 @@
 
 {% block content %}
   {% if article.category|string == "events" %}
+    {% set is_upcoming = article in (articles|upcoming_events) %}
     <section class="event-page">
       <div class="shell{% if article.poster %} event-layout{% endif %}">
         <article>
-          <p class="section-kicker">{{ article.format }}</p>
+          {% if article.format %}<p class="section-kicker">{{ article.format }}</p>{% endif %}
           <h1 class="event-title">{{ article.title }}</h1>
-          <div class="event-meta">
-            <span class="pill">{{ article|event_date_long }}</span>
-            <span class="pill">{{ article|event_time }} Vienna time</span>
-            {% if article.map_url %}
-              <a class="pill pill--link" href="{{ article.map_url }}" target="_blank" rel="noopener noreferrer">{{ article.venue }}</a>
-            {% else %}
-              <span class="pill">{{ article.venue }}</span>
-            {% endif %}
-          </div>
-          {% if article.recap %}
-            <a class="recap-banner" href="{{ SITEURL }}/{{ article.recap }}">
+          <p class="date-strip">
+            {% if is_upcoming %}<span class="badge badge--glow">Next meetup</span>{% endif %}
+            <span><time datetime="{{ article.event_date }}">{{ article|event_date_ui(true) }} · {{ article|event_time }}{% if article|event_end_time %}–{{ article|event_end_time }}{% endif %}</time> · {{ article.venue }}{% if article.city %}, {{ article.city }}{% endif %}</span>
+          </p>
+          {% if is_upcoming %}
+            <div class="event-card-actions">
+              {{ ui.rsvp(article) }}
+              {{ ui.calendar(article) }}
+              {% if article.map_url %}
+                <a class="text-link" href="{{ article.map_url }}" target="_blank" rel="noopener noreferrer">Plan route</a>
+              {% endif %}
+            </div>
+            {{ ui.speaker_stack(article) }}
+          {% elif article.recap %}
+            <a class="recap-card" href="{{ SITEURL }}/{{ article.recap }}">
+              <span class="badge">Recap</span>
               <strong>This meetup has taken place.</strong>
-              <span>Read the recap with talk summaries, slides, and photos &rarr;</span>
+              <span class="recap-card-text">Talk summaries, slides and photos from the evening.</span>
+              <span class="action-link">Read the recap <span aria-hidden="true">&rarr;</span></span>
             </a>
           {% endif %}
           <div class="prose">
             {{ article.content }}
-          </div>
-          <div class="event-actions">
-            <details class="cal-dropdown">
-              <summary class="button dark">Add to calendar</summary>
-              <div class="cal-options">
-                <a href="{{ article|gcal_url }}" target="_blank" rel="noopener noreferrer">Google Calendar</a>
-                <a href="{{ SITEURL }}/calendar.ics">Download .ics</a>
-              </div>
-            </details>
-            {% for rsvp in article|rsvp_links %}
-              <a class="button light" href="{{ rsvp.url }}" target="_blank" rel="noopener noreferrer">{{ rsvp.label }}</a>
-            {% endfor %}
-            {% if article.map_url %}
-              <a class="button light" href="{{ article.map_url }}" target="_blank" rel="noopener noreferrer">Plan route</a>
-            {% endif %}
-            <a class="button light" href="{{ SITEURL }}/events/">All events</a>
           </div>
           {% if article.lat and article.lon %}
             <div class="map-frame" aria-label="Map of {{ article.city }}">
@@ -53,16 +45,19 @@
                 loading="lazy"></iframe>
             </div>
           {% endif %}
+          <p class="page-links">
+            {% if article.map_url and not is_upcoming %}
+              <a class="text-link" href="{{ article.map_url }}" target="_blank" rel="noopener noreferrer">Venue map</a>
+            {% endif %}
+            <a class="text-link" href="{{ SITEURL }}/events/">All events</a>
+          </p>
         </article>
         {% if article.poster %}
           <aside class="event-poster">
             <a class="lightbox" href="{{ SITEURL }}/{{ article.poster }}">
               <img src="{{ SITEURL }}/{{ article.poster }}" alt="Poster for {{ article.title }}" loading="lazy">
             </a>
-            <a class="lightbox event-poster-link" href="{{ SITEURL }}/{{ article.poster }}">Enlarge poster</a>
-            {% if article.recap %}
-              <a class="event-poster-link" href="{{ SITEURL }}/{{ article.recap }}">Read the recap</a>
-            {% endif %}
+            <a class="lightbox text-link" href="{{ SITEURL }}/{{ article.poster }}">Enlarge poster</a>
           </aside>
         {% endif %}
       </div>
@@ -78,8 +73,8 @@
           </div>
           {% if article.external_url %}
             <div class="event-actions">
-              <a class="button dark" href="{{ article.external_url }}">Open resource</a>
-              <a class="button light" href="{{ SITEURL }}/resources/">All resources</a>
+              <a class="button" href="{{ article.external_url }}">Open resource</a>
+              <a class="text-link" href="{{ SITEURL }}/resources/">All resources</a>
             </div>
           {% endif %}
         </article>

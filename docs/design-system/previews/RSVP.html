@@ -1,0 +1,16 @@
+<!-- @dsCard group="Actions" height=260 subtitle="One primary action, platforms in a menu" -->
+<!doctype html><html><head><link rel="stylesheet" href="../tokens.css"><meta charset="utf-8"><title>RSVP</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans)}
+.wrap{padding:24px;display:flex;gap:16px;align-items:flex-start}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--radius-sm);font:600 15px/1 var(--font-sans);text-decoration:none;border:1px solid transparent;cursor:pointer;background:none;color:var(--ink)}.btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.primary{background:var(--lake-fill);color:var(--on-lake-fill)}.secondary{border-color:var(--line-strong)}
+.menu{margin-top:8px;width:220px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-hover);padding:6px;display:flex;flex-direction:column}
+.menu a{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+.menu a:hover,.menu a:focus-visible{background:var(--mist);outline:none}
+.g{width:22px;height:22px;border-radius:6px;background:var(--mist);display:inline-flex;align-items:center;justify-content:center;font:500 10px/1 var(--font-mono);color:var(--ink-muted)}
+.note{font-size:13px;line-height:20px;color:var(--ink-muted);max-width:280px;margin:12px 0 0}
+</style></head><body><div class="wrap">
+<div><button class="btn primary" aria-expanded="true">RSVP ▴</button>
+<div class="menu" role="menu"><a role="menuitem" href="#"><span class="g">M</span>Meetup</a><a role="menuitem" href="#"><span class="g">L</span>Luma</a><a role="menuitem" href="#"><span class="g">K</span>Kommunity</a></div></div>
+<div><button class="btn secondary">Add to calendar ▾</button><p class="note">Secondary. Details and route are text links in the card body — never extra buttons.</p></div>
+</div></body></html>

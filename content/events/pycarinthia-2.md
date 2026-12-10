@@ -5,6 +5,7 @@ End_date: 2027-01-13T19:30:00+01:00
 Category: events
 Slug: pycarinthia-2
 Venue: NEXUS Hub powered by Kärntner Sparkasse
+Venue_short: NEXUS Hub
 Address: Nautilusweg 12
 City: Klagenfurt
 Map_url: https://www.google.com/maps/dir/?api=1&destination=NEXUS%20Hub%2C%20Nautilusweg%2012%2C%209020%20Klagenfurt
@@ -15,6 +16,7 @@ Rsvp_luma: https://luma.com/elwi3kh9
 Description: The second PyCarinthia meetup at the NEXUS Hub next to the University of Klagenfurt: talks by Linda Kolb on packaging Python code with uv and Tristan Repolusk on open source in research, with one more speaker to be announced, followed by open discussion and drinks. Supported by Anexia Digital Engineering, the FTF and the NEXUS Hub.
 Image: assets/events/pycarinthia-2/social.jpg
 Poster: assets/events/pycarinthia-2/poster.jpg
+Speakers: Linda Kolb | assets/events/pycarinthia-2/speaker-linda-kolb.jpg; Tristan Repolusk | assets/events/pycarinthia-2/speaker-tristan-repolusk.jpg
 
 The second PyCarinthia meetup is set for Wednesday, 13 January 2027, at the [NEXUS Hub powered by Kärntner Sparkasse](https://www.sparkasse.at/kaernten/nexus), right next to the University of Klagenfurt.
 

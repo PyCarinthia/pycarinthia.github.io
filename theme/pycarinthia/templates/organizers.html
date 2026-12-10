@@ -14,25 +14,27 @@
 
   <section class="section">
     <div class="shell">
-      <div class="organizer-grid" data-shuffle>
+      <ul class="people-grid people-grid--full" data-shuffle>
         {% for organizer in ORGANIZERS %}
-          <article class="card organizer-card">
+          <li class="person-card">
             {% if organizer.photo %}
-              <img class="organizer-avatar" src="{{ SITEURL }}/{{ organizer.photo }}" alt="" width="72" height="72" loading="lazy">
+              <img class="person-photo" src="{{ SITEURL }}/{{ organizer.photo }}" alt="" width="72" height="72" loading="lazy">
             {% else %}
-              <span class="organizer-avatar" aria-hidden="true">{% for part in organizer.name.split() %}{{ part[0] }}{% endfor %}</span>
+              <span class="person-photo" aria-hidden="true">{% for part in organizer.name.split() %}{{ part[0] }}{% endfor %}</span>
             {% endif %}
-            <h3>{{ organizer.name }}</h3>
-            <p class="organizer-role">{{ organizer.role }}</p>
-            <p>{{ organizer.bio }}</p>
-            <p class="organizer-links">
-              {% for link in organizer.links %}
-                <a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
-              {% endfor %}
-            </p>
-          </article>
+            <div>
+              <h2>{{ organizer.name }}</h2>
+              <p class="person-role">{{ organizer.role }}</p>
+              <p class="person-line">{{ organizer.bio }}</p>
+              <p class="person-links">
+                {% for link in organizer.links %}
+                  <a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+                {% endfor %}
+              </p>
+            </div>
+          </li>
         {% endfor %}
-      </div>
+      </ul>
       <p class="organizer-note">Want to help organize? Get in touch through the <a href="{{ SITEURL }}/contact/">contact form</a>.</p>
     </div>
   </section>

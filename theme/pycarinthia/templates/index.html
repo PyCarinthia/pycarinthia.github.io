@@ -1,242 +1,195 @@
 {% extends "base.html" %}
 
+{% import "includes/macros.html" as ui with context %}
+
 {% block content %}
   {% set upcoming = articles|upcoming_events %}
   {% set next_event = upcoming[0] if upcoming else none %}
-  <section class="hero" aria-label="PyCarinthia">
-    <div class="shell hero-content">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero-grid">
       <div class="hero-text">
-        <h1>The <span>Python and AI</span> community by the lake.</h1>
-        <p class="hero-copy">
-          PyCarinthia is where Python and AI people in Carinthia meet, talk, and
-          learn from each other. Show up as you are.
+        <p class="eyebrow">Python &amp; AI · Klagenfurt</p>
+        <h1 id="hero-title">The Python and AI community <span class="sky">by the lake.</span></h1>
+        <p class="hero-lead">
+          Where Python and AI people in Carinthia meet, talk and learn from each
+          other. Show up as you are.
         </p>
-        <div class="actions">
-          <a class="button" href="#next">See the next meetup</a>
-          <a class="button secondary" href="{{ NEWSLETTER_URL }}" target="_blank" rel="noopener noreferrer">Join the mailing list</a>
-        </div>
-      </div>
-      <img class="hero-logo" src="{{ SITEURL }}/assets/logo.svg" alt="" width="905" height="861" decoding="async">
-    </div>
-  </section>
-
-  <section class="section" id="next">
-    <div class="shell">
-      <div class="section-header">
-        <p class="section-kicker">Next meetup</p>
-        <h2 class="section-heading">Come say hello.</h2>
-        <p class="lead">
-          No membership, no fee, and no pressure. Bring a question, a demo, a talk
-          idea, or just yourself.
-        </p>
-      </div>
-
-      {% if next_event %}
-        <article class="event-panel{% if next_event.image %} event-panel--image{% endif %}">
-          <div class="date-tile date-tile--actions" aria-label="{{ next_event|event_date_long }}">
-            <span class="month">{{ next_event|event_month }}</span>
-            <span class="day">{{ next_event|event_day }}</span>
-            <span class="time">{{ next_event|event_time }} Vienna time</span>
-            <details class="cal-dropdown">
-              <summary class="button light">Add to calendar</summary>
-              <div class="cal-options">
-                <a href="{{ next_event|gcal_url }}" target="_blank" rel="noopener noreferrer">Google Calendar</a>
-                <a href="{{ SITEURL }}/calendar.ics">Download .ics</a>
-              </div>
-            </details>
-          </div>
-          <div class="event-body">
-            <p class="card-kicker">{{ next_event.format }}</p>
-            <h3 class="event-title"><a class="event-title-link" href="{{ SITEURL }}/{{ next_event.url }}">{{ next_event.title }}</a></h3>
-            <div class="event-meta">
-              <span class="pill">{{ next_event|event_date_long }}</span>
-              {% if next_event.map_url %}
-                <a class="pill pill--link" href="{{ next_event.map_url }}" target="_blank" rel="noopener noreferrer">{{ next_event.venue }}</a>
-              {% else %}
-                <span class="pill">{{ next_event.venue }}</span>
-              {% endif %}
+        {% if next_event %}
+          <a class="next-line" href="#next">
+            <span class="badge badge--glow">Next meetup</span>
+            <span class="next-line-when"><time datetime="{{ next_event.event_date }}">{{ next_event|event_date_ui }} · {{ next_event|event_time }}</time> · {{ next_event.venue_short or next_event.venue }}</span>
+            <span class="next-line-arrow" aria-hidden="true">&darr;</span>
+          </a>
+        {% else %}
+          <div class="next-strip">
+            <p class="next-strip-when">
+              <span class="badge badge--glow">Next meetup</span>
+              <span>Date coming soon</span>
+            </p>
+            <div class="next-strip-actions">
+              <a class="button" href="{{ NEWSLETTER_URL }}" target="_blank" rel="noopener noreferrer">Join the mailing list</a>
             </div>
-            <p>{{ next_event.description }}</p>
-            <div class="event-actions">
-              <a class="button light" href="{{ SITEURL }}/{{ next_event.url }}">Read details</a>
-              {% for rsvp in next_event|rsvp_links %}
-                <a class="button light" href="{{ rsvp.url }}" target="_blank" rel="noopener noreferrer">{{ rsvp.label }}</a>
-              {% endfor %}
-              {% if next_event.map_url %}
-                <a class="button light" href="{{ next_event.map_url }}" target="_blank" rel="noopener noreferrer">Plan route</a>
-              {% endif %}
-            </div>
-          </div>
-          {% if next_event.image %}
-            <a class="event-panel-image" href="{{ SITEURL }}/{{ next_event.url }}">
-              <img src="{{ SITEURL }}/{{ next_event.image }}" alt="{{ next_event.title }}: read details" loading="lazy">
-            </a>
-          {% endif %}
-        </article>
-        {% if next_event.lat and next_event.lon %}
-          <div class="map-frame" aria-label="Map of {{ next_event.city }}">
-            <iframe
-              title="Map around {{ next_event.venue }}"
-              src="/assets/basemap.html?lat={{ next_event.lat }}&lon={{ next_event.lon }}&zoom=16&label={{ next_event.venue|urlencode }}"
-              loading="lazy"></iframe>
           </div>
         {% endif %}
-      {% else %}
-        <article class="event-panel">
-          <div class="date-tile">
-            <span class="month">Soon</span>
-            <span class="day">--</span>
-            <span class="time">Date TBA</span>
-          </div>
-          <div class="event-body">
-            <p class="card-kicker">Planning</p>
-            <h3 class="event-title">The next meetup is being scheduled.</h3>
-            <p>Details will appear here once the date and venue are confirmed.</p>
-            <div class="event-actions">
-              <a class="button dark" href="{{ CONTACT_URL }}">Contact us</a>
-            </div>
-          </div>
-        </article>
-      {% endif %}
-
-      {% set last_recap = articles|past_events|selectattr("recap")|first %}
-      {% if last_recap %}
-        <div class="section-header last-meetup-header">
-          <p class="section-kicker">Last meetup</p>
-          <h2 class="section-heading">Missed it? Catch up.</h2>
-        </div>
-        <article class="event-panel{% if last_recap.recap_image %} event-panel--image{% endif %}">
-          <div class="date-tile" aria-label="{{ last_recap|event_date_long }}">
-            <span class="month">{{ last_recap|event_month }}</span>
-            <span class="day">{{ last_recap|event_day }}</span>
-            <span class="time">{{ last_recap.venue }}</span>
-          </div>
-          <div class="event-body">
-            <p class="card-kicker">Recap</p>
-            <h3 class="event-title"><a class="event-title-link" href="{{ SITEURL }}/{{ last_recap.recap }}">{{ last_recap.title }}</a></h3>
-            <p>Talk summaries, slides, and photos from the evening.</p>
-            <div class="event-actions">
-              <a class="button dark" href="{{ SITEURL }}/{{ last_recap.recap }}">Read the recap</a>
-              <a class="button light" href="{{ SITEURL }}/{{ last_recap.url }}">Event details</a>
-            </div>
-          </div>
-          {% if last_recap.recap_image %}
-            <a class="event-panel-image" href="{{ SITEURL }}/{{ last_recap.recap }}">
-              <img src="{{ SITEURL }}/{{ last_recap.recap_image }}" alt="{{ last_recap.title }}: read the recap" loading="lazy">
-            </a>
+      </div>
+      {% if HERO_PHOTO %}
+        <figure class="hero-photo"{% if HERO_PHOTO.ratio %} style="--hero-ratio: {{ HERO_PHOTO.ratio }}"{% endif %}>
+          <img src="{{ SITEURL }}/{{ HERO_PHOTO.src }}" alt="{{ HERO_PHOTO.alt }}" width="1600" height="1067" fetchpriority="high" decoding="async">
+          {% if HERO_PHOTO.caption %}
+            <figcaption class="photo-chip">{{ HERO_PHOTO.caption }}</figcaption>
           {% endif %}
-        </article>
+        </figure>
       {% endif %}
     </div>
+    {{ ui.ridgeline("hero-ridge") }}
   </section>
 
-  <section class="section alt" id="formats">
+  {% if next_event %}
+    <section class="section section--tight-top" id="next" aria-labelledby="next-title">
+      <div class="shell">
+        <div class="section-header">
+          <p class="section-kicker">Next meetup</p>
+          <h2 class="section-heading" id="next-title">Come say hello.</h2>
+          <p class="lead">
+            No membership, no fee, and no pressure. Bring a question, a demo, a talk
+            idea, or just yourself.
+          </p>
+        </div>
+        {{ ui.event_card(next_event) }}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="section alt" id="expect" aria-labelledby="expect-title">
     <div class="shell">
       <div class="section-header">
-        <p class="section-kicker">How we meet</p>
-        <h2 class="section-heading">A community that can flex.</h2>
+        <p class="section-kicker">What to expect</p>
+        <h2 class="section-heading" id="expect-title">A community that can flex.</h2>
         <p class="lead">
           Some evenings have a polished talk. Some are a group of people coding
           together. Some turn into a long conversation with drinks. All of these
           are good.
         </p>
       </div>
-      <div class="format-grid">
+      <ol class="format-tiles">
         {% for format in FORMATS %}
-          <article class="card">
-            <span class="card-index">{{ "%02d"|format(loop.index) }}</span>
+          <li>
+            <span class="format-tile-num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
             <h3>{{ format.label }}</h3>
             <p>{{ format.text }}</p>
-          </article>
+          </li>
         {% endfor %}
-      </div>
-    </div>
-  </section>
+      </ol>
 
-  <section class="section" id="involved">
-    <div class="shell">
-      <div class="split-band">
-        <div>
-          <p class="section-kicker">Stay in the loop</p>
-          <h3>Don't miss the next one.</h3>
-          <p>
-            Drop your email and we'll let you know when the next meetup is
-            happening. That's it.
-          </p>
-          <div class="actions">
-            <a class="button" href="{{ NEWSLETTER_URL }}" target="_blank" rel="noopener noreferrer">Join the mailing list</a>
-          </div>
+      <div class="first-meetup" id="first-meetup">
+        <div class="section-header">
+          <p class="section-kicker">Your first meetup</p>
+          <h2 class="section-heading">Never been? <span class="sky">Here's how it goes.</span></h2>
+          <p class="lead">Short answers to what most people ask before they come for the first time.</p>
         </div>
-        <div class="dark-panel">
-          <p class="section-kicker">Everyone welcome</p>
-          <h3>Python, AI, or anything interesting - you belong here.</h3>
-          <p>
-            No membership, no required level, no gatekeeping. Whether you build
-            AI systems, write Python scripts, or are just getting started -
-            bring your curiosity and you are in the right place.
-          </p>
-          <div class="actions">
-            <a class="button secondary" href="{{ SITEURL }}/about/">About the community</a>
+        <div class="faq">
+          {% for column in FIRST_MEETUP|slice(2) %}
+          <div class="faq-column">
+          {% for item in column %}
+            <details>
+              <summary>{{ item.q }}</summary>
+              <p>
+                {% if item.a %}{{ item.a }}{% endif %}
+                {% if item.placeholder %} <span class="placeholder">{{ item.placeholder }}</span>{% endif %}
+                {% if item.link %} <a href="{{ SITEURL if item.link.href.startswith('/') else '' }}{{ item.link.href }}">{{ item.link.label }}</a>{% endif %}
+              </p>
+            </details>
+          {% endfor %}
           </div>
+          {% endfor %}
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="resources">
-    <div class="shell">
-      <div class="section-header">
-        <p class="section-kicker">Useful links</p>
-        <h2 class="section-heading">Start somewhere, then come share.</h2>
-        <p class="lead">
-          A curated set of Python and AI resources, nearby communities, and ways
-          to get involved with PyCarinthia.
+  {% set last_recap = articles|past_events|selectattr("recap")|first %}
+  {% if last_recap and PHOTO_STRIP %}
+    <section class="section" id="last" aria-labelledby="last-title">
+      <div class="shell">
+        <div class="section-header">
+          <p class="section-kicker">Last meetup</p>
+          <h2 class="section-heading" id="last-title">Missed it? Catch up.</h2>
+        </div>
+        {{ ui.event_card(last_recap, past=true) }}
+        <div class="photo-strip">
+          {% for photo in PHOTO_STRIP[:6] %}
+            <figure class="photo-strip-item">
+              <a class="lightbox" data-gallery="strip" href="{{ SITEURL }}/{{ photo.src }}">
+                <img src="{{ SITEURL }}/{{ photo.thumb if not loop.first else photo.src }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+              </a>
+              <figcaption>{{ photo.alt }}</figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+        <p class="section-more">
+          <a class="text-link" href="{{ SITEURL }}/events/">All events <span aria-hidden="true">&rarr;</span></a>
         </p>
       </div>
-      {% set resources = articles|resource_articles %}
-      <div class="resource-grid">
-        {% for resource in resources[:6] %}
-          <a class="resource-card" href="{{ resource.external_url }}">
-            <p class="card-kicker">{{ resource.resource_category }}</p>
-            <h3>{{ resource.title }}</h3>
-            <p>{{ resource.description }}</p>
-          </a>
-        {% endfor %}
-      </div>
-      <div class="actions">
-        <a class="button dark" href="{{ SITEURL }}/resources/">Browse all resources</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  {% endif %}
 
-  <section class="section" id="connect">
+  <section class="section band-deep" id="involved" aria-labelledby="involved-title">
     <div class="shell">
       <div class="section-header">
         <p class="section-kicker">Get involved</p>
-        <h2 class="section-heading">One place for Python and AI in Carinthia.</h2>
-        <p class="lead">
-          A question, a talk idea, a spare room, a helping hand - all of it moves
-          the community forward.
-        </p>
+        <h2 class="section-heading" id="involved-title">Start somewhere, then <span class="sky">come share.</span></h2>
       </div>
-      <div class="connect-grid">
-        {% for link in CONNECT_LINKS %}
-          <a class="connect-card" href="{{ link.href }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>
-            <p class="card-kicker">{{ link.label }}</p>
-            <h3>{{ link.title }}</h3>
-            <p>{{ link.text }}</p>
-          </a>
+      <ul class="action-cards">
+        {% for card in GET_INVOLVED %}
+          <li>
+            <a class="action-card" href="{{ SITEURL if card.href.startswith('/') else '' }}{{ card.href }}"{% if card.external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+              <h3>{{ card.title }}</h3>
+              <p>{{ card.text }}</p>
+              <span class="action-card-cta">{{ card.cta }} <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
         {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="people" aria-labelledby="people-title">
+    <div class="shell">
+      <div class="section-header">
+        <p class="section-kicker">The people behind it</p>
+        <h2 class="section-heading" id="people-title">Say hi at the door.</h2>
       </div>
+      <ul class="people-grid" data-shuffle>
+        {% for organizer in ORGANIZERS %}
+          <li class="person-card">
+            {% if organizer.photo %}
+              <img class="person-photo" src="{{ SITEURL }}/{{ organizer.photo }}" alt="" width="72" height="72" loading="lazy">
+            {% else %}
+              <span class="person-photo" aria-hidden="true">{% for part in organizer.name.split() %}{{ part[0] }}{% endfor %}</span>
+            {% endif %}
+            <div>
+              <h3>{{ organizer.name }}</h3>
+              <p class="person-role">{{ organizer.role }}</p>
+              <p class="person-line">
+                {% if organizer.line %}{{ organizer.line }}{% else %}<span class="placeholder">[One friendly line]</span>{% endif %}
+              </p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="people-links">
+        <a class="text-link" href="{{ SITEURL }}/organizers/">Meet the organizers</a>
+        <a class="text-link" href="{{ SITEURL }}/code-of-conduct/">Code of Conduct</a>
+      </p>
     </div>
   </section>
 
   {% if SPONSORS %}
-    <section class="section alt" id="sponsors">
+    <section class="section alt" id="sponsors" aria-labelledby="sponsors-title">
       <div class="shell">
         <div class="section-header">
           <p class="section-kicker">Sponsors</p>
-          <h2 class="section-heading">Thanks to our supporters.</h2>
+          <h2 class="section-heading" id="sponsors-title">Thanks to our supporters.</h2>
           <p class="lead">
             PyCarinthia stays free for everyone because these organisations
             support it.
@@ -245,13 +198,17 @@
         <div class="sponsor-grid">
           {% for sponsor in SPONSORS %}
             <a class="sponsor-card" href="{{ sponsor.href }}" target="_blank" rel="noopener noreferrer">
-              <img src="{{ SITEURL }}/{{ sponsor.logo }}" alt="{{ sponsor.name }}" loading="lazy" decoding="async">
+              {% if sponsor.logo %}
+                <img src="{{ SITEURL }}/{{ sponsor.logo }}" alt="{{ sponsor.name }}" loading="lazy" decoding="async">
+              {% else %}
+                <span class="sponsor-name">{{ sponsor.name }}</span>
+              {% endif %}
             </a>
           {% endfor %}
         </div>
         <p class="sponsor-cta">
-          Want to support PyCarinthia with a venue, food and drinks, or a
-          contribution? <a href="{{ CONTACT_URL }}">Get in touch</a>.
+          Can you help with a venue, food or drinks for the next meetup?
+          <a href="{{ SITEURL }}{{ CONTACT_URL }}">Get in touch</a>.
         </p>
       </div>
     </section>
