@@ -13,14 +13,14 @@ Format: Talks + discussion
 Rsvp_meetup: https://www.meetup.com/pycarinthia/events/317461096/
 Rsvp_kommunity: https://kommunity.com/pycarinthia/events/pycarinthia-2-1a58d1b8
 Rsvp_luma: https://luma.com/elwi3kh9
-Description: The second PyCarinthia meetup at the NEXUS Hub next to the University of Klagenfurt: talks by Linda Kolb on packaging Python code with uv and Tristan Repolusk on open source in research, with one more speaker to be announced, followed by open discussion and drinks. Supported by Anexia Digital Engineering, the FTF and the NEXUS Hub.
+Description: The second PyCarinthia meetup at the NEXUS Hub next to the University of Klagenfurt: talks by Linda Kolb on packaging Python code with uv and Tristan Repolusk on open source in research, with one more speaker to be announced, followed by lightning talks, open discussion and drinks. Supported by Anexia Digital Engineering, the FTF and the NEXUS Hub.
 Image: assets/events/pycarinthia-2/social.jpg
 Poster: assets/events/pycarinthia-2/poster.jpg
 Speakers: Linda Kolb | assets/events/pycarinthia-2/speaker-linda-kolb.jpg; Tristan Repolusk | assets/events/pycarinthia-2/speaker-tristan-repolusk.jpg
 
 The second PyCarinthia meetup is set for Wednesday, 13 January 2027, at the [NEXUS Hub powered by Kärntner Sparkasse](https://www.sparkasse.at/kaernten/nexus), right next to the University of Klagenfurt.
 
-Three talks are planned, followed by open discussion and drinks. Two speakers are confirmed; one more will be announced here soon.
+Three talks are planned, followed by lightning talks, open discussion, and drinks. Two speakers are confirmed; one more will be announced here soon.
 
 ## Speakers
 
@@ -61,6 +61,15 @@ One more speaker will be announced soon.
 </div>
 
 </div>
+
+## Agenda
+
+1. Doors open at 17:30
+2. Talks by Linda Kolb, Tristan Repolusk, and one more speaker
+3. Lightning talks: five minutes each to show a small project, share something you learned, or tell us about another event
+4. Open discussion, networking, and drinks
+
+Want to give a lightning talk? Let us know through the [proposal page](/propose/).
 
 RSVP on whichever platform you prefer: [Meetup](https://www.meetup.com/pycarinthia/events/317461096/), [Kommunity](https://kommunity.com/pycarinthia/events/pycarinthia-2-1a58d1b8), or [Luma](https://luma.com/elwi3kh9). One RSVP is enough.
 
