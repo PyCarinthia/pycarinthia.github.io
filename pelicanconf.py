@@ -241,11 +241,17 @@ NEARBY_EVENTS = [
         "href": "https://kommunity.com/ai-coding-graz/events/3-ai-coding-graz-stammtisch-e5e04a84",
     },
     {
-        "title": "PyVenice #9",
-        "dates": ["2027-02-18 19:00"],
-        "place": "Veneto, Italy – venue to be announced",
+        "title": "PyVenice meetup",
+        "dates": [
+            "2027-02-18 19:00",
+            "2027-04-15 19:00",
+            "2027-05-13 19:00",
+            "2027-10-14 19:00",
+            "2027-11-11 19:00",
+        ],
+        "place": "Veneto, Italy – city changes each time",
         "text": "Evening meetup of the Python community in the Veneto region, also streamed on YouTube.",
-        "href": "https://www.meetup.com/pyvenice/events/317499565/",
+        "href": "https://www.meetup.com/pyvenice/events/",
     },
     {
         "title": "PyData Venice Day",
