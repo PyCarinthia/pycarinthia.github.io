@@ -2,18 +2,19 @@
 {% import "includes/macros.html" as ui with context %}
 
 {% block title %}Events | {{ SITENAME }}{% endblock %}
-{% block description %}Upcoming and past PyCarinthia meetups.{% endblock %}
+{% block description %}Upcoming and past PyCarinthia meetups, and events by other communities nearby.{% endblock %}
 
 {% block content %}
   {% set upcoming = articles|upcoming_events %}
+  {% set nearby = NEARBY_EVENTS|nearby_events %}
   {% set past = articles|past_events %}
   <header class="page-hero">
     <div class="shell">
       <p class="section-kicker">Events</p>
       <h1>Meetups, talks and coding evenings.</h1>
       <p>
-        All events are free and open to everyone. Bring a question, a project,
-        or just yourself.
+        All our events are free and open to everyone. Bring a question, a
+        project, or just yourself.
       </p>
     </div>
   </header>
@@ -39,7 +40,37 @@
     </div>
   </section>
 
-  <section class="section alt" aria-labelledby="past-title">
+  {% if nearby %}
+    <section class="section alt" id="nearby" aria-labelledby="nearby-title">
+      <div class="shell">
+        <div class="section-header">
+          <p class="section-kicker">Other communities</p>
+          <h2 class="section-heading" id="nearby-title">Also happening nearby.</h2>
+          <p class="lead">
+            Python, AI and open source events by communities in the region. Plans
+            can change, so check the organizer's page before you travel.
+          </p>
+        </div>
+        <ul class="link-rows link-rows--dated">
+          {% for event in nearby %}
+            <li>
+              <a href="{{ event.href }}" target="_blank" rel="noopener noreferrer">
+                <time class="link-row-date" datetime="{{ event.start }}">{{ event.when }}</time>
+                <span class="link-row-title">{{ event.title }} <span class="link-row-place">{{ event.place }}</span></span>
+                <span class="link-row-text">{{ event.text }}</span>
+                <span class="link-row-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="section-more">
+          <a class="text-link" href="{{ SITEURL }}/resources/#category-community">All regional communities <span aria-hidden="true">&rarr;</span></a>
+        </p>
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="section{% if not nearby %} alt{% endif %}" aria-labelledby="past-title">
     <div class="shell">
       <div class="section-header">
         <p class="section-kicker">Past</p>

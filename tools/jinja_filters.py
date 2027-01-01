@@ -126,6 +126,37 @@ def event_end_time(article: object) -> str:
     return end.astimezone(VIENNA).strftime("%H:%M")
 
 
+def _day_ui(day: date, month: bool = True) -> str:
+    text = f"{_DAYS[day.weekday()][:3]} {day.day}"
+    return f"{text} {_MONTHS_SHORT[day.month - 1]}" if month else text
+
+
+def nearby_events(entries: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Events by other communities (NEARBY_EVENTS), soonest first.
+
+    Adds `when` for display: "Sun 10 Jan · 16:00", "Sat 27 Feb" or
+    "Fri 2 – Sat 3 Apr". A recurring event is listed once, with its next date.
+    An event stays listed until the end of its last day.
+    """
+    today = build_now().date()
+    rows = []
+    for entry in entries:
+        for raw in sorted(entry["dates"]):
+            start = parser.isoparse(raw)
+            first = start.date()
+            last = parser.isoparse(entry["until"]).date() if entry.get("until") else first
+            if last < today:
+                continue
+            when = _day_ui(first)
+            if last > first:
+                when = f"{_day_ui(first, month=first.month != last.month)} – {_day_ui(last)}"
+            if ":" in raw:
+                when = f"{when} · {start:%H:%M}"
+            rows.append({**entry, "start": raw, "when": when})
+            break
+    return sorted(rows, key=lambda row: row["start"])
+
+
 def resource_articles(articles: list[object]) -> list[object]:
     resources = category_articles(articles, "resources")
     return sorted(resources, key=lambda article: (int(meta_value(article, "order", "100")), article.title))

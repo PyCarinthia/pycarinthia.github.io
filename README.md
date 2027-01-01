@@ -66,6 +66,32 @@ next-meetup strip in the homepage hero, e.g. `NEXUS Hub`. `Speakers` (optional)
 lists confirmed speakers for the event card's avatar stack:
 `Speakers: Linda Kolb | assets/events/x/speaker-linda.jpg; Other Name` (photo optional).
 
+## List nearby events
+
+Events by other communities appear under "Also happening nearby" on the events
+page. Add them to `NEARBY_EVENTS` in `pelicanconf.py`:
+
+```python
+{
+    "title": "Grazer Linuxtage",
+    "dates": ["2027-04-02"],
+    "until": "2027-04-03",
+    "place": "TU Graz, Campus Inffeldgasse",
+    "text": "One or two short sentences.",
+    "href": "https://www.linuxtage.at/",
+},
+```
+
+`dates` takes local start dates as `YYYY-MM-DD` or `YYYY-MM-DD HH:MM`. A
+recurring event gets one entry with all its dates, and the page shows the next
+one. `until` is only needed for the last day of an event that runs over several
+days. The list sorts itself, and past events drop off with the next build;
+the site rebuilds every night.
+
+Don't put other communities' events in `content/events/`. Everything in there
+counts as a PyCarinthia meetup and can become the "Next meetup" on the homepage
+and in `calendar.ics`.
+
 ## Add resources with Markdown
 
 Create a file in `content/resources/`:

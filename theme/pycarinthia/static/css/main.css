@@ -2218,6 +2218,28 @@ a.lightbox {
   transform: translateX(2px);
 }
 
+/* Nearby events: the same rows with the date in front, on a --mist section. */
+.link-rows--dated a {
+  grid-template-columns: 168px minmax(0, 1fr) minmax(0, 1.4fr) auto;
+}
+
+.section.alt .link-rows a:hover {
+  background: var(--surface);
+}
+
+.link-row-date {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.link-row-place {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
 .category-group + .category-group {
   margin-top: var(--space-12);
 }
@@ -2296,6 +2318,19 @@ a.lightbox {
   .link-row-arrow {
     grid-column: 2;
     grid-row: 1 / 3;
+  }
+
+  .link-rows--dated .link-row-title {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .link-rows--dated .link-row-text {
+    grid-row: 3;
+  }
+
+  .link-rows--dated .link-row-arrow {
+    grid-row: 1 / 4;
   }
 
 }

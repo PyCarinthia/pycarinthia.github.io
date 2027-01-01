@@ -19,6 +19,7 @@ from jinja_filters import (  # noqa: E402
     gcal_url,
     outlook_url,
     group_resources,
+    nearby_events,
     past_events,
     resource_articles,
     rsvp_links,
@@ -100,6 +101,7 @@ JINJA_FILTERS = {
     "gcal_url": gcal_url,
     "outlook_url": outlook_url,
     "group_resources": group_resources,
+    "nearby_events": nearby_events,
     "past_events": past_events,
     "resource_articles": resource_articles,
     "rsvp_links": rsvp_links,
@@ -203,6 +205,76 @@ SPONSORS = [
         "name": "NEXUS Hub powered by Kärntner Sparkasse",
         "href": "https://www.sparkasse.at/kaernten/nexus",
         "logo": "assets/sponsors/nexus-hub.svg",
+    },
+]
+
+# Events by other communities, listed on /events/ under "Also happening nearby".
+# `dates`: local start as "YYYY-MM-DD" or "YYYY-MM-DD HH:MM"; a recurring event
+# lists all its dates and shows the next one. `until` (optional): last day of an
+# event that runs over several days. Past events drop off on their own.
+NEARBY_EVENTS = [
+    {
+        "title": "Linux-Stammtisch Villach",
+        "dates": [
+            "2027-01-10 16:00",
+            "2027-02-14 16:00",
+            "2027-03-14 16:00",
+            "2027-04-11 16:00",
+            "2027-05-09 16:00",
+            "2027-06-13 16:00",
+            "2027-07-11 16:00",
+            "2027-08-08 16:00",
+            "2027-09-12 16:00",
+            "2027-10-10 16:00",
+            "2027-11-14 16:00",
+            "2027-12-12 16:00",
+        ],
+        "place": "Freiraum Myzel, Villach",
+        "text": "Monthly meetup of the Carinthian Linux community, often with a talk or workshop.",
+        "href": "https://carinthianlinuxday.at/Veranstaltungen/stammtisch.html",
+    },
+    {
+        "title": "AI Coding Graz Stammtisch #3",
+        "dates": ["2027-01-14 19:00"],
+        "place": "lab10, Graz",
+        "text": "A relaxed evening about coding agents, tools and workflows. All experience levels welcome.",
+        "href": "https://kommunity.com/ai-coding-graz/events/3-ai-coding-graz-stammtisch-e5e04a84",
+    },
+    {
+        "title": "PyVenice meetup",
+        "dates": [
+            "2027-02-18 19:00",
+            "2027-04-15 19:00",
+            "2027-05-13 19:00",
+            "2027-10-14 19:00",
+            "2027-11-11 19:00",
+        ],
+        "place": "Veneto, Italy – city changes each time",
+        "text": "Evening meetup of the Python community in the Veneto region, also streamed on YouTube.",
+        "href": "https://www.meetup.com/pyvenice/events/",
+    },
+    {
+        "title": "PyData Venice Day",
+        "dates": ["2027-02-27"],
+        "place": "Ca' Foscari University, Mestre (Venice)",
+        "text": "First one-day conference by PyData Venice, with tracks on AI and data science. Free, registration required.",
+        "href": "https://venice.pydata.org/pydata-venice-day-27/",
+    },
+    {
+        "title": "Grazer Linuxtage",
+        "dates": ["2027-04-02"],
+        "until": "2027-04-03",
+        "place": "TU Graz, Campus Inffeldgasse",
+        "text": "Two days of talks and workshops about open source software and hardware. Free, no registration.",
+        "href": "https://www.linuxtage.at/",
+    },
+    {
+        "title": "PyCon Austria",
+        "dates": ["2027-04-11"],
+        "until": "2027-04-12",
+        "place": "Hochschule Burgenland, Eisenstadt",
+        "text": "Two days of talks and workshops about Python, mostly in English. Free with registration.",
+        "href": "https://2027.pycon.at/",
     },
 ]
 
