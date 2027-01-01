@@ -77,7 +77,7 @@ An accordion (`FirstMeetup`) right under the formats, answering what holds newco
 
 ## 6 · Other pages
 
-- **Events**: upcoming first (event card), then past events as a compact list with date, title in mono and a recap link. Event pages: title, date strip, RSVP pattern, speakers with photos, agenda, map, poster on the side.
+- **Events**: upcoming first (event card), then nearby events by other communities as compact link rows with the date in front, then past events as a compact list with date, title in mono and a recap link. Event pages: title, date strip, RSVP pattern, speakers with photos, agenda, map, poster on the side.
 - **Recap pages**: photo hero, talk summaries with slides, photo mosaic. Use full cards for highlights instead of left-border banners.
 - **Resources**: the curated links from today's homepage, grouped (Carinthia · Learn · Communities), as compact rows rather than equal cards.
 - **About**: the story, the values from §1 of the brand book, organizers, Code of Conduct.
