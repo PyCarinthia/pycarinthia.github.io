@@ -85,7 +85,8 @@ page. Add them to `NEARBY_EVENTS` in `pelicanconf.py`:
 `dates` takes local start dates as `YYYY-MM-DD` or `YYYY-MM-DD HH:MM`. A
 recurring event gets one entry with all its dates, and the page shows the next
 one. `until` is only needed for the last day of an event that runs over several
-days. The list sorts itself, and past events drop off with the next build.
+days. The list sorts itself, and past events drop off with the next build;
+the site rebuilds every night.
 
 Don't put other communities' events in `content/events/`. Everything in there
 counts as a PyCarinthia meetup and can become the "Next meetup" on the homepage
